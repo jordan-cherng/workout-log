@@ -122,7 +122,10 @@
             <span id="kpiBodyWeight" class="text-3xl font-black text-slate-800">-</span>
             <span class="text-sm font-medium text-slate-500">kg</span>
           </div>
-          <p id="kpiBodyWeightDiff" class="text-xs mt-1 font-medium text-slate-400">-</p>
+          <div class="mt-2">
+            <span id="kpiBodyWeightDate" class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-100 text-slate-600">測量日期：-</span>
+          </div>
+          <p id="kpiBodyWeightDiff" class="text-xs mt-1.5 font-medium text-slate-400">-</p>
         </div>
 
         <div class="bg-white p-5 rounded-2xl card-shadow border border-slate-100">
@@ -131,7 +134,10 @@
             <span id="kpiSMM" class="text-3xl font-black text-indigo-600">-</span>
             <span class="text-sm font-medium text-slate-500">kg</span>
           </div>
-          <p id="kpiSMMDiff" class="text-xs mt-1 font-medium text-slate-400">-</p>
+          <div class="mt-2">
+            <span id="kpiSMMDate" class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-100 text-slate-600">測量日期：-</span>
+          </div>
+          <p id="kpiSMMDiff" class="text-xs mt-1.5 font-medium text-slate-400">-</p>
         </div>
 
         <div class="bg-white p-5 rounded-2xl card-shadow border border-slate-100">
@@ -140,7 +146,10 @@
             <span id="kpiPBF" class="text-3xl font-black text-rose-500">-</span>
             <span class="text-sm font-medium text-slate-500">%</span>
           </div>
-          <p id="kpiPBFDiff" class="text-xs mt-1 font-medium text-slate-400">-</p>
+          <div class="mt-2">
+            <span id="kpiPBFDate" class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-100 text-slate-600">測量日期：-</span>
+          </div>
+          <p id="kpiPBFDiff" class="text-xs mt-1.5 font-medium text-slate-400">-</p>
         </div>
 
         <div class="bg-white p-5 rounded-2xl card-shadow border border-slate-100">
@@ -149,7 +158,10 @@
             <span id="kpiScore" class="text-3xl font-black text-emerald-600">-</span>
             <span class="text-sm font-medium text-slate-500">分</span>
           </div>
-          <p id="kpiVFA" class="text-xs mt-1 font-medium text-slate-500">-</p>
+          <div class="mt-2">
+            <span id="kpiScoreDate" class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-100 text-slate-600">測量日期：-</span>
+          </div>
+          <p id="kpiVFA" class="text-xs mt-1.5 font-medium text-slate-500">-</p>
         </div>
       </div>
 
@@ -416,9 +428,9 @@
       { date: '2026-03-27', weight: 78.4, smm: 30.4, fat: null, pbf: 30.5, vfa: null, bmr: null, score: null },
       { date: '2026-04-05', weight: 78.5, smm: 30.6, fat: null, pbf: 29.8, vfa: null, bmr: null, score: null },
       { date: '2026-04-10', weight: 77.0, smm: 30.3, fat: null, pbf: 29.3, vfa: null, bmr: null, score: null },
-      { date: '2026-04-17', weight: 76.6, smm: 30.1, fat: null, pbf: 29.2, vfa: 89.9, bmr: 1541, score: 64 },
+      { date: '2026-04-17', weight: 76.6, smm: 30.1, fat: null, pbf: 29.2, vfa: null, bmr: null, score: null },
       { date: '2026-04-24', weight: 76.6, smm: 31.1, fat: 20.8, pbf: 27.2, vfa: 86.2, bmr: 1575, score: 67 },
-      { date: '2026-04-30', weight: 76.0, smm: 30.1, fat: null, pbf: 28.8, vfa: 89.0, bmr: 1539, score: null },
+      { date: '2026-04-30', weight: 76.0, smm: 30.1, fat: null, pbf: 28.8, vfa: null, bmr: null, score: null },
       { date: '2026-05-10', weight: 76.0, smm: 30.9, fat: 20.5, pbf: 26.9, vfa: 85.4, bmr: 1570, score: 67 },
       { date: '2026-05-15', weight: 75.4, smm: 30.5, fat: 20.8, pbf: 27.6, vfa: 84.5, bmr: 1549, score: 66 },
       { date: '2026-05-22', weight: 73.6, smm: 29.4, fat: 20.6, pbf: 28.0, vfa: 83.1, bmr: 1515, score: 65 },
@@ -427,7 +439,12 @@
       { date: '2026-06-26', weight: 74.3, smm: 30.8, fat: 19.2, pbf: 25.9, vfa: 78.0, bmr: 1560, score: 68 },
       { date: '2026-07-02', weight: 73.7, smm: 29.9, fat: 19.7, pbf: 26.8, vfa: 80.2, bmr: 1535, score: 67 },
       { date: '2026-10-16', weight: 78.3, smm: 31.3, fat: 22.1, pbf: 28.2, vfa: 88.6, bmr: 1585, score: 66 },
-      { date: '2026-10-30', weight: 77.7, smm: 31.9, fat: 20.7, pbf: 26.6, vfa: 85.9, bmr: 1602, score: 69 }
+      { date: '2026-10-30', weight: 77.7, smm: 31.9, fat: 20.7, pbf: 26.6, vfa: 85.9, bmr: 1602, score: 69 },
+      { date: '2026-11-06', weight: 77.3, smm: 31.7, fat: 20.6, pbf: 26.6, vfa: 83.3, bmr: 1595, score: 68 },
+      { date: '2026-11-25', weight: 74.4, smm: null, fat: null, pbf: null, vfa: null, bmr: null, score: null },
+      { date: '2026-11-28', weight: 74.8, smm: null, fat: null, pbf: null, vfa: null, bmr: null, score: null },
+      { date: '2026-11-29', weight: 74.4, smm: null, fat: null, pbf: null, vfa: null, bmr: null, score: null },
+      { date: '2026-11-30', weight: 74.5, smm: null, fat: null, pbf: null, vfa: null, bmr: null, score: null }
     ];
 
         const FALLBACK_LOG_CSV_JJ = `,,Set Number,,,,
@@ -766,7 +783,9 @@
         const FALLBACK_BODY_LOG_YU = [
       { date: '2026-11-01', weight: 61.7, smm: 23.2, fat: 19.0, pbf: 30.9, vfa: 8, bmr: 1291, score: 73 },
       { date: '2026-11-08', weight: 61.9, smm: 23.6, fat: 18.5, pbf: 29.8, vfa: 8, bmr: 1308, score: 75 },
-      { date: '2026-11-15', weight: 61.1, smm: 23.1, fat: 18.6, pbf: 30.5, vfa: 8, bmr: 1287, score: 73 }
+      { date: '2026-11-15', weight: 61.1, smm: 23.1, fat: 18.6, pbf: 30.5, vfa: 8, bmr: 1287, score: 73 },
+      { date: '2026-11-22', weight: 60.1, smm: 22.3, fat: 18.9, pbf: 31.4, vfa: 8, bmr: 1260, score: 72 },
+      { date: '2026-11-29', weight: 59.6, smm: 22.3, fat: 18.5, pbf: 31.1, vfa: 8, bmr: 1257, score: 72 }
     ];
 
     const FALLBACK_LOG_CSV_YU = `,,Set Number,,,,
@@ -1115,31 +1134,55 @@
       const colBMR = findCol('基礎代謝');
       const colScore = findCol('評分');
 
-      const records = [];
       const num = (v) => {
-        if (!v) return null;
-        const n = parseFloat(v.toString().replace(/,/g, '').replace(/[^0-9.]/g, ''));
+        if (v === null || v === undefined || v === '') return null;
+        const cleaned = v.toString().replace(/,/g, '').trim();
+        if (!cleaned) return null;
+        const m = cleaned.match(/-?\d+(\.\d+)?/);
+        if (!m) return null;
+        const n = parseFloat(m[0]);
         return isNaN(n) ? null : n;
       };
 
+      const normalizeDate = (raw) => {
+        if (!raw) return null;
+        const m = raw.trim().match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})$/);
+        if (!m) return null;
+        return `${m[1]}-${m[2].padStart(2, '0')}-${m[3].padStart(2, '0')}`;
+      };
+
+      const byDate = new Map();
       for (let i = headerIdx + 1; i < rows.length; i++) {
         const r = rows[i];
-        const d = (r[colDate] || '').trim();
-        const w = num(r[colWeight]);
-        if (!d || !w || !/^\d{4}-\d{2}-\d{2}$/.test(d)) continue;
+        const d = colDate !== -1 ? normalizeDate(r[colDate]) : null;
+        if (!d) continue;
 
-        records.push({
+        const entry = {
           date: d,
-          weight: w,
-          smm: num(r[colSMM]),
-          fat: num(r[colFat]),
-          pbf: num(r[colPBF]),
-          vfa: num(r[colVFA]),
-          bmr: num(r[colBMR]),
-          score: num(r[colScore])
-        });
+          weight: colWeight !== -1 ? num(r[colWeight]) : null,
+          smm: colSMM !== -1 ? num(r[colSMM]) : null,
+          fat: colFat !== -1 ? num(r[colFat]) : null,
+          pbf: colPBF !== -1 ? num(r[colPBF]) : null,
+          vfa: colVFA !== -1 ? num(r[colVFA]) : null,
+          bmr: colBMR !== -1 ? num(r[colBMR]) : null,
+          score: colScore !== -1 ? num(r[colScore]) : null
+        };
+
+        const hasAnyMetric = ['weight', 'smm', 'fat', 'pbf', 'vfa', 'bmr', 'score']
+          .some(k => entry[k] !== null);
+        if (!hasAnyMetric) continue;
+
+        if (byDate.has(d)) {
+          const existing = byDate.get(d);
+          ['weight', 'smm', 'fat', 'pbf', 'vfa', 'bmr', 'score'].forEach(k => {
+            if (entry[k] !== null) existing[k] = entry[k];
+          });
+        } else {
+          byDate.set(d, entry);
+        }
       }
 
+      const records = Array.from(byDate.values());
       if (records.length > 0) {
         records.sort((a, b) => new Date(a.date) - new Date(b.date));
         bodyWeightHistory = records;
@@ -1149,27 +1192,70 @@
       updateBodyCompositionUI();
     }
 
+    function isValidNum(v) {
+      return typeof v === 'number' && !isNaN(v);
+    }
+
+    function getLatestMetricPair(records, key) {
+      let latest = null;
+      let prev = null;
+      if (!records) return { latest, prev };
+      for (let i = records.length - 1; i >= 0; i--) {
+        if (isValidNum(records[i][key])) {
+          if (!latest) {
+            latest = records[i];
+          } else {
+            prev = records[i];
+            break;
+          }
+        }
+      }
+      return { latest, prev };
+    }
+
+    function formatSignedDiff(diffNum) {
+      const fixed = Math.abs(diffNum) < 0.05 ? '0.0' : diffNum.toFixed(1);
+      return parseFloat(fixed) > 0 ? `+${fixed}` : fixed;
+    }
+
+    function setMeasurementDateBadge(elId, dateStr, overallLatestDate, labelPrefix = '測量日期') {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      if (!dateStr) {
+        el.innerText = `${labelPrefix}：-`;
+        el.className = "inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-100 text-slate-400";
+        return;
+      }
+      el.innerText = `${labelPrefix}：${dateStr}`;
+      if (dateStr === overallLatestDate) {
+        el.className = "inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200/70";
+      } else {
+        el.className = "inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-100 text-slate-600 border border-slate-200/80";
+      }
+    }
+
     function getEstimatedBodyWeight(dateStr) {
-      if (!bodyWeightHistory || bodyWeightHistory.length === 0) {
+      const weightRecords = (bodyWeightHistory || []).filter(b => isValidNum(b.weight));
+      if (weightRecords.length === 0) {
         return currentUser === 'yu' ? 52.0 : 77.7;
       }
       const targetTime = new Date(dateStr).getTime();
-      if (isNaN(targetTime)) return bodyWeightHistory[bodyWeightHistory.length - 1].weight;
+      if (isNaN(targetTime)) return weightRecords[weightRecords.length - 1].weight;
 
-      if (targetTime <= new Date(bodyWeightHistory[0].date).getTime()) return bodyWeightHistory[0].weight;
-      if (targetTime >= new Date(bodyWeightHistory[bodyWeightHistory.length - 1].date).getTime()) {
-        return bodyWeightHistory[bodyWeightHistory.length - 1].weight;
+      if (targetTime <= new Date(weightRecords[0].date).getTime()) return weightRecords[0].weight;
+      if (targetTime >= new Date(weightRecords[weightRecords.length - 1].date).getTime()) {
+        return weightRecords[weightRecords.length - 1].weight;
       }
 
-      for (let i = 0; i < bodyWeightHistory.length - 1; i++) {
-        const t1 = new Date(bodyWeightHistory[i].date).getTime();
-        const t2 = new Date(bodyWeightHistory[i+1].date).getTime();
+      for (let i = 0; i < weightRecords.length - 1; i++) {
+        const t1 = new Date(weightRecords[i].date).getTime();
+        const t2 = new Date(weightRecords[i + 1].date).getTime();
         if (targetTime >= t1 && targetTime <= t2) {
-          const ratio = (targetTime - t1) / (t2 - t1);
-          return Math.round((bodyWeightHistory[i].weight + ratio * (bodyWeightHistory[i+1].weight - bodyWeightHistory[i].weight)) * 10) / 10;
+          const ratio = t2 === t1 ? 0 : (targetTime - t1) / (t2 - t1);
+          return Math.round((weightRecords[i].weight + ratio * (weightRecords[i + 1].weight - weightRecords[i].weight)) * 10) / 10;
         }
       }
-      return bodyWeightHistory[bodyWeightHistory.length - 1].weight;
+      return weightRecords[weightRecords.length - 1].weight;
     }
 
     function updateBodyCompositionUI(isLive = isWeightLive) {
@@ -1194,256 +1280,330 @@
         document.getElementById('kpiPBFDiff').innerText = '-';
         document.getElementById('kpiScore').innerText = '-';
         document.getElementById('kpiVFA').innerText = '-';
+        setMeasurementDateBadge('kpiBodyWeightDate', null, null);
+        setMeasurementDateBadge('kpiSMMDate', null, null);
+        setMeasurementDateBadge('kpiPBFDate', null, null);
+        setMeasurementDateBadge('kpiScoreDate', null, null);
         renderEmptyBodyCompositionCharts();
         return;
       }
 
-      const latest = bodyWeightHistory[bodyWeightHistory.length - 1];
-      const prev = bodyWeightHistory.length > 1 ? bodyWeightHistory[bodyWeightHistory.length - 2] : null;
+      const overallLatestDate = bodyWeightHistory[bodyWeightHistory.length - 1].date;
+      document.getElementById('inbodyLatestDate').innerText = `最新測量：${overallLatestDate}`;
 
-      document.getElementById('inbodyLatestDate').innerText = `最新測量：${latest.date}`;
-      document.getElementById('kpiBodyWeight').innerText = latest.weight;
-      if (prev && prev.weight) {
-        const diff = (latest.weight - prev.weight).toFixed(1);
-        const sign = diff > 0 ? `+${diff}` : `${diff}`;
-        document.getElementById('kpiBodyWeightDiff').innerText = `較上次 (${prev.date.slice(5)}): ${sign} kg`;
-      } else {
+      // 1. 目前體重 (Weight) — 取最近期有體重數據的一筆
+      const weightPair = getLatestMetricPair(bodyWeightHistory, 'weight');
+      document.getElementById('kpiBodyWeight').innerText = weightPair.latest ? weightPair.latest.weight : '-';
+      setMeasurementDateBadge('kpiBodyWeightDate', weightPair.latest?.date, overallLatestDate);
+      if (weightPair.latest && weightPair.prev) {
+        const diffNum = weightPair.latest.weight - weightPair.prev.weight;
+        document.getElementById('kpiBodyWeightDiff').innerText = `較上次 (${weightPair.prev.date.slice(5)}): ${formatSignedDiff(diffNum)} kg`;
+      } else if (weightPair.latest) {
         document.getElementById('kpiBodyWeightDiff').innerText = '初次測量基準';
+      } else {
+        document.getElementById('kpiBodyWeightDiff').innerText = '-';
       }
 
-      document.getElementById('kpiSMM').innerText = latest.smm || '-';
-      if (prev && prev.smm && latest.smm) {
-        const diff = (latest.smm - prev.smm).toFixed(1);
-        const sign = diff > 0 ? `+${diff}` : `${diff}`;
-        document.getElementById('kpiSMMDiff').innerText = `較上次: ${sign} kg ${diff > 0 ? '🔥' : ''}`;
+      // 2. 骨骼肌重 (SMM) — 取最近期有骨骼肌數據的一筆
+      const smmPair = getLatestMetricPair(bodyWeightHistory, 'smm');
+      document.getElementById('kpiSMM').innerText = smmPair.latest ? smmPair.latest.smm : '-';
+      setMeasurementDateBadge('kpiSMMDate', smmPair.latest?.date, overallLatestDate);
+      if (smmPair.latest && smmPair.prev) {
+        const diffNum = smmPair.latest.smm - smmPair.prev.smm;
+        document.getElementById('kpiSMMDiff').innerText = `較上次 (${smmPair.prev.date.slice(5)}): ${formatSignedDiff(diffNum)} kg ${diffNum > 0.04 ? '🔥' : ''}`;
+      } else if (smmPair.latest) {
+        document.getElementById('kpiSMMDiff').innerText = '初次測量基準';
       } else {
         document.getElementById('kpiSMMDiff').innerText = '-';
       }
 
-      document.getElementById('kpiPBF').innerText = latest.pbf || '-';
-      if (prev && prev.pbf && latest.pbf) {
-        const diff = (latest.pbf - prev.pbf).toFixed(1);
-        const sign = diff > 0 ? `+${diff}` : `${diff}`;
-        document.getElementById('kpiPBFDiff').innerText = `較上次: ${sign} % ${diff < 0 ? '📉' : ''}`;
+      // 3. 體脂肪率 (PBF) — 取最近期有體脂率數據的一筆
+      const pbfPair = getLatestMetricPair(bodyWeightHistory, 'pbf');
+      document.getElementById('kpiPBF').innerText = pbfPair.latest ? pbfPair.latest.pbf : '-';
+      setMeasurementDateBadge('kpiPBFDate', pbfPair.latest?.date, overallLatestDate);
+      if (pbfPair.latest && pbfPair.prev) {
+        const diffNum = pbfPair.latest.pbf - pbfPair.prev.pbf;
+        document.getElementById('kpiPBFDiff').innerText = `較上次 (${pbfPair.prev.date.slice(5)}): ${formatSignedDiff(diffNum)} % ${diffNum < -0.04 ? '📉' : ''}`;
+      } else if (pbfPair.latest) {
+        document.getElementById('kpiPBFDiff').innerText = '初次測量基準';
       } else {
         document.getElementById('kpiPBFDiff').innerText = '-';
       }
 
-      document.getElementById('kpiScore').innerText = latest.score || '-';
-      document.getElementById('kpiVFA').innerText = latest.vfa ? `內臟脂肪：${latest.vfa} cm²` : '-';
+      // 4. InBody 評分 / 內臟脂肪 — 各自取最近期有數據的一筆
+      const scorePair = getLatestMetricPair(bodyWeightHistory, 'score');
+      const vfaPair = getLatestMetricPair(bodyWeightHistory, 'vfa');
+      document.getElementById('kpiScore').innerText = scorePair.latest ? scorePair.latest.score : '-';
+
+      const hasDifferentVfaDate = scorePair.latest && vfaPair.latest && scorePair.latest.date !== vfaPair.latest.date;
+      const card4Date = scorePair.latest?.date || vfaPair.latest?.date || null;
+      setMeasurementDateBadge('kpiScoreDate', card4Date, overallLatestDate, hasDifferentVfaDate ? '評分日期' : '測量日期');
+
+      if (vfaPair.latest) {
+        document.getElementById('kpiVFA').innerText = hasDifferentVfaDate
+          ? `內臟脂肪：${vfaPair.latest.vfa} cm² (${vfaPair.latest.date})`
+          : `內臟脂肪：${vfaPair.latest.vfa} cm²`;
+      } else {
+        document.getElementById('kpiVFA').innerText = '-';
+      }
 
       renderBodyCompositionCharts();
     }
 
-    function renderEmptyBodyCompositionCharts() {
-      ['weightOnlyChart', 'muscleFatChart', 'bodyFatChart'].forEach(id => {
-        const ctx = document.getElementById(id).getContext('2d');
-        const inst = Chart.getChart(ctx);
-        if (inst) inst.destroy();
-        new Chart(ctx, {
-          type: 'line',
-          data: { labels: ['尚無數據'], datasets: [{ data: [0], borderColor: '#cbd5e1' }] },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: {
-              legend: { display: false },
-              tooltip: { enabled: false }
-            },
-            scales: { y: { display: false }, x: { display: false } }
-          }
-        });
-      });
-    }
-
-    function renderBodyCompositionCharts() {
-      if (!bodyWeightHistory || bodyWeightHistory.length === 0) return;
-
-      const labels = bodyWeightHistory.map(b => b.date.slice(5));
-      const weights = bodyWeightHistory.map(b => b.weight);
-      const smms = bodyWeightHistory.map(b => b.smm);
-      const fats = bodyWeightHistory.map(b => b.fat);
-      const pbfs = bodyWeightHistory.map(b => b.pbf);
-      const vfas = bodyWeightHistory.map(b => b.vfa);
-
-      const validW = weights.filter(w => typeof w === 'number' && !isNaN(w));
-      const minW = validW.length ? Math.floor(Math.min(...validW) - 1.5) : 50;
-      const maxW = validW.length ? Math.ceil(Math.max(...validW) + 1.5) : 80;
-
-      const validSMM = smms.filter(v => typeof v === 'number' && !isNaN(v));
-      const validFat = fats.filter(v => typeof v === 'number' && !isNaN(v));
-      const allMF = [...validSMM, ...validFat];
-      const minMF = allMF.length ? Math.max(0, Math.floor(Math.min(...allMF) - 2)) : 10;
-      const maxMF = allMF.length ? Math.ceil(Math.max(...allMF) + 2) : 35;
-
-      const activeColor = PROFILES[currentUser].primaryColor;
-
-      // -------------------------------------------------------------
-      // Chart 1: 體重專屬折線圖
-      // -------------------------------------------------------------
-      const ctxWeight = document.getElementById('weightOnlyChart').getContext('2d');
-      if (weightOnlyChartInstance) weightOnlyChartInstance.destroy();
-      weightOnlyChartInstance = new Chart(ctxWeight, {
+    function renderSingleEmptyChart(id) {
+      const ctx = document.getElementById(id).getContext('2d');
+      const inst = Chart.getChart(ctx);
+      if (inst) inst.destroy();
+      new Chart(ctx, {
         type: 'line',
-        data: {
-          labels: labels,
-          datasets: [{
-            label: '體重 (Weight, kg)',
-            data: weights,
-            borderColor: activeColor,
-            backgroundColor: currentUser === 'yu' ? 'rgba(225, 29, 72, 0.08)' : 'rgba(51, 65, 85, 0.08)',
-            fill: true,
-            tension: 0.3,
-            pointRadius: 5,
-            pointHoverRadius: 7,
-            pointBackgroundColor: activeColor,
-            borderWidth: 2.5
-          }]
-        },
+        data: { labels: ['尚無數據'], datasets: [{ data: [0], borderColor: '#cbd5e1' }] },
         options: {
           responsive: true,
           maintainAspectRatio: false,
           plugins: {
             legend: { display: false },
-            tooltip: {
-              callbacks: {
-                label: function(ctx) { return '體重: ' + ctx.parsed.y + ' kg'; }
-              }
-            }
+            tooltip: { enabled: false }
           },
-          scales: {
-            y: {
-              grid: { color: '#f1f5f9' },
-              title: { display: true, text: 'kg' },
-              suggestedMin: minW,
-              suggestedMax: maxW
-            },
-            x: { grid: { display: false } }
-          }
+          scales: { y: { display: false }, x: { display: false } }
         }
       });
+    }
+
+    function renderEmptyBodyCompositionCharts() {
+      weightOnlyChartInstance = null;
+      muscleFatChartInstance = null;
+      bodyFatChartInstance = null;
+      ['weightOnlyChart', 'muscleFatChart', 'bodyFatChart'].forEach(renderSingleEmptyChart);
+    }
+
+    function renderBodyCompositionCharts() {
+      if (!bodyWeightHistory || bodyWeightHistory.length === 0) return;
+
+      const activeColor = PROFILES[currentUser].primaryColor;
 
       // -------------------------------------------------------------
-      // Chart 2: 骨骼肌重 vs 體脂肪重
+      // Chart 1: 體重專屬折線圖 (僅納入有體重數據的測量日)
       // -------------------------------------------------------------
-      const ctxMuscleFat = document.getElementById('muscleFatChart').getContext('2d');
-      if (muscleFatChartInstance) muscleFatChartInstance.destroy();
-      muscleFatChartInstance = new Chart(ctxMuscleFat, {
-        type: 'line',
-        data: {
-          labels: labels,
-          datasets: [
-            {
-              label: '骨骼肌重 (SMM, kg)',
-              data: smms,
-              borderColor: currentUser === 'yu' ? '#db2777' : '#4f46e5',
-              backgroundColor: currentUser === 'yu' ? 'rgba(219, 39, 119, 0.08)' : 'rgba(79, 70, 229, 0.08)',
+      const weightRows = bodyWeightHistory.filter(b => isValidNum(b.weight));
+      const ctxWeight = document.getElementById('weightOnlyChart').getContext('2d');
+      Chart.getChart(ctxWeight)?.destroy();
+      if (weightRows.length === 0) {
+        weightOnlyChartInstance = null;
+        renderSingleEmptyChart('weightOnlyChart');
+      } else {
+        const wLabels = weightRows.map(b => b.date.slice(5));
+        const weights = weightRows.map(b => b.weight);
+        const minW = Math.floor(Math.min(...weights) - 1.5);
+        const maxW = Math.ceil(Math.max(...weights) + 1.5);
+
+        weightOnlyChartInstance = new Chart(ctxWeight, {
+          type: 'line',
+          data: {
+            labels: wLabels,
+            datasets: [{
+              label: '體重 (Weight, kg)',
+              data: weights,
+              borderColor: activeColor,
+              backgroundColor: currentUser === 'yu' ? 'rgba(225, 29, 72, 0.08)' : 'rgba(51, 65, 85, 0.08)',
               fill: true,
               tension: 0.3,
+              spanGaps: true,
               pointRadius: 5,
               pointHoverRadius: 7,
-              pointBackgroundColor: currentUser === 'yu' ? '#db2777' : '#4f46e5',
+              pointBackgroundColor: activeColor,
               borderWidth: 2.5
-            },
-            {
-              label: '體脂肪重 (Fat Mass, kg)',
-              data: fats,
-              borderColor: '#f43f5e',
-              borderDash: [4, 4],
-              backgroundColor: 'transparent',
-              tension: 0.3,
-              pointRadius: 5,
-              pointHoverRadius: 7,
-              pointBackgroundColor: '#f43f5e',
-              borderWidth: 2.5
-            }
-          ]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: {
-            legend: { position: 'top' },
-            tooltip: {
-              callbacks: {
-                afterBody: function(contexts) {
-                  const idx = contexts[0].dataIndex;
-                  const s = smms[idx];
-                  const f = fats[idx];
-                  if (s && f) {
-                    return ['肌肉/脂肪比: ' + (s / f).toFixed(2)];
-                  }
-                  return [];
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  title: function(contexts) {
+                    const idx = contexts[0]?.dataIndex;
+                    return idx !== undefined && weightRows[idx] ? weightRows[idx].date : '';
+                  },
+                  label: function(ctx) { return '體重: ' + ctx.parsed.y + ' kg'; }
                 }
               }
-            }
-          },
-          scales: {
-            y: {
-              grid: { color: '#f1f5f9' },
-              title: { display: true, text: 'kg' },
-              suggestedMin: minMF,
-              suggestedMax: maxMF
             },
-            x: { grid: { display: false } }
+            scales: {
+              y: {
+                grid: { color: '#f1f5f9' },
+                title: { display: true, text: 'kg' },
+                suggestedMin: minW,
+                suggestedMax: maxW
+              },
+              x: { grid: { display: false } }
+            }
           }
-        }
-      });
+        });
+      }
+
+      // -------------------------------------------------------------
+      // Chart 2: 骨骼肌重 vs 體脂肪重 (僅納入有骨骼肌或體脂重數據的測量日)
+      // -------------------------------------------------------------
+      const mfRows = bodyWeightHistory.filter(b => isValidNum(b.smm) || isValidNum(b.fat));
+      const ctxMuscleFat = document.getElementById('muscleFatChart').getContext('2d');
+      Chart.getChart(ctxMuscleFat)?.destroy();
+      if (mfRows.length === 0) {
+        muscleFatChartInstance = null;
+        renderSingleEmptyChart('muscleFatChart');
+      } else {
+        const mfLabels = mfRows.map(b => b.date.slice(5));
+        const smms = mfRows.map(b => b.smm);
+        const fats = mfRows.map(b => b.fat);
+        const allMF = [...smms.filter(isValidNum), ...fats.filter(isValidNum)];
+        const minMF = allMF.length ? Math.max(0, Math.floor(Math.min(...allMF) - 2)) : 10;
+        const maxMF = allMF.length ? Math.ceil(Math.max(...allMF) + 2) : 35;
+
+        muscleFatChartInstance = new Chart(ctxMuscleFat, {
+          type: 'line',
+          data: {
+            labels: mfLabels,
+            datasets: [
+              {
+                label: '骨骼肌重 (SMM, kg)',
+                data: smms,
+                borderColor: currentUser === 'yu' ? '#db2777' : '#4f46e5',
+                backgroundColor: currentUser === 'yu' ? 'rgba(219, 39, 119, 0.08)' : 'rgba(79, 70, 229, 0.08)',
+                fill: true,
+                tension: 0.3,
+                spanGaps: true,
+                pointRadius: 5,
+                pointHoverRadius: 7,
+                pointBackgroundColor: currentUser === 'yu' ? '#db2777' : '#4f46e5',
+                borderWidth: 2.5
+              },
+              {
+                label: '體脂肪重 (Fat Mass, kg)',
+                data: fats,
+                borderColor: '#f43f5e',
+                borderDash: [4, 4],
+                backgroundColor: 'transparent',
+                tension: 0.3,
+                spanGaps: true,
+                pointRadius: 5,
+                pointHoverRadius: 7,
+                pointBackgroundColor: '#f43f5e',
+                borderWidth: 2.5
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { position: 'top' },
+              tooltip: {
+                callbacks: {
+                  title: function(contexts) {
+                    const idx = contexts[0]?.dataIndex;
+                    return idx !== undefined && mfRows[idx] ? mfRows[idx].date : '';
+                  },
+                  afterBody: function(contexts) {
+                    const idx = contexts[0].dataIndex;
+                    const s = smms[idx];
+                    const f = fats[idx];
+                    if (isValidNum(s) && isValidNum(f) && f > 0) {
+                      return ['肌肉/脂肪比: ' + (s / f).toFixed(2)];
+                    }
+                    return [];
+                  }
+                }
+              }
+            },
+            scales: {
+              y: {
+                grid: { color: '#f1f5f9' },
+                title: { display: true, text: 'kg' },
+                suggestedMin: minMF,
+                suggestedMax: maxMF
+              },
+              x: { grid: { display: false } }
+            }
+          }
+        });
+      }
 
       // -------------------------------------------------------------
       // Chart 3: 體脂率 (%) + 內臟脂肪面積 (cm²) 雙軸圖
       // -------------------------------------------------------------
+      const bfRows = bodyWeightHistory.filter(b => isValidNum(b.pbf) || isValidNum(b.vfa));
       const ctxFat = document.getElementById('bodyFatChart').getContext('2d');
-      if (bodyFatChartInstance) bodyFatChartInstance.destroy();
-      bodyFatChartInstance = new Chart(ctxFat, {
-        type: 'line',
-        data: {
-          labels: labels,
-          datasets: [
-            {
-              label: '體脂肪率 (%)',
-              data: pbfs,
-              borderColor: '#f59e0b',
-              backgroundColor: 'rgba(245, 158, 11, 0.1)',
-              fill: true,
-              tension: 0.3,
-              pointRadius: 5,
-              yAxisID: 'y'
+      Chart.getChart(ctxFat)?.destroy();
+      if (bfRows.length === 0) {
+        bodyFatChartInstance = null;
+        renderSingleEmptyChart('bodyFatChart');
+      } else {
+        const bfLabels = bfRows.map(b => b.date.slice(5));
+        const pbfs = bfRows.map(b => b.pbf);
+        const vfas = bfRows.map(b => b.vfa);
+
+        bodyFatChartInstance = new Chart(ctxFat, {
+          type: 'line',
+          data: {
+            labels: bfLabels,
+            datasets: [
+              {
+                label: '體脂肪率 (%)',
+                data: pbfs,
+                borderColor: '#f59e0b',
+                backgroundColor: 'rgba(245, 158, 11, 0.1)',
+                fill: true,
+                tension: 0.3,
+                spanGaps: true,
+                pointRadius: 5,
+                yAxisID: 'y'
+              },
+              {
+                label: '內臟脂肪 (cm²)',
+                data: vfas,
+                borderColor: '#0d9488',
+                tension: 0.3,
+                spanGaps: true,
+                pointRadius: 5,
+                yAxisID: 'y1'
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: {
+              legend: { position: 'top' },
+              tooltip: {
+                callbacks: {
+                  title: function(contexts) {
+                    const idx = contexts[0]?.dataIndex;
+                    return idx !== undefined && bfRows[idx] ? bfRows[idx].date : '';
+                  }
+                }
+              }
             },
-            {
-              label: '內臟脂肪 (cm²)',
-              data: vfas,
-              borderColor: '#0d9488',
-              tension: 0.3,
-              pointRadius: 5,
-              yAxisID: 'y1'
+            scales: {
+              y: {
+                type: 'linear',
+                display: true,
+                position: 'left',
+                title: { display: true, text: '體脂率 (%)' },
+                grid: { color: '#f1f5f9' }
+              },
+              y1: {
+                type: 'linear',
+                display: true,
+                position: 'right',
+                title: { display: true, text: '內臟脂肪 (cm²)' },
+                grid: { drawOnChartArea: false }
+              },
+              x: { grid: { display: false } }
             }
-          ]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          interaction: { mode: 'index', intersect: false },
-          plugins: { legend: { position: 'top' } },
-          scales: {
-            y: {
-              type: 'linear',
-              display: true,
-              position: 'left',
-              title: { display: true, text: '體脂率 (%)' },
-              grid: { color: '#f1f5f9' }
-            },
-            y1: {
-              type: 'linear',
-              display: true,
-              position: 'right',
-              title: { display: true, text: '內臟脂肪 (cm²)' },
-              grid: { drawOnChartArea: false }
-            },
-            x: { grid: { display: false } }
           }
-        }
-      });
+        });
+      }
     }
 
     // ==========================================
