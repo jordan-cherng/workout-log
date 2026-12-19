@@ -284,7 +284,7 @@
         <div class="bg-white p-6 rounded-2xl card-shadow border border-slate-100 space-y-3">
           <div>
             <h3 class="text-lg font-bold text-slate-900">📊 近期訓練總容量 (Volume Load, kg)</h3>
-            <p class="text-xs text-slate-400">總容量 = 各組重量 × 次數（漸進式超負荷指標）</p>
+            <p class="text-xs text-slate-400">啞鈴與分腿蹲計雙邊 (×2)、輔助引體計「體重－輔助」淨拉力；純次數／持重行走計入下方總組數</p>
           </div>
           <div class="relative h-64 w-full">
             <canvas id="volumeChart"></canvas>
@@ -294,7 +294,7 @@
         <div class="bg-white p-6 rounded-2xl card-shadow border border-slate-100 space-y-3">
           <div>
             <h3 class="text-lg font-bold text-slate-900">🥧 肌群訓練比例 (推/拉/腿/核心)</h3>
-            <p class="text-xs text-slate-400">基於全部紀錄之總組數分佈</p>
+            <p class="text-xs text-slate-400">基於全部紀錄之總組數分佈（含徒手核心與持重行走組數）</p>
           </div>
           <div class="relative h-64 w-full flex items-center justify-center">
             <canvas id="categoryChart"></canvas>
@@ -321,10 +321,11 @@
                 <th class="py-3 px-4">組 3</th>
                 <th class="py-3 px-4">組 4</th>
                 <th class="py-3 px-4">組 5</th>
+                <th class="py-3 px-4 text-right">單項容量</th>
               </tr>
             </thead>
             <tbody id="recentTableBody" class="divide-y divide-slate-100">
-              <tr><td colspan="7" class="py-4 text-center text-slate-400">正在讀取最新數據...</td></tr>
+              <tr><td colspan="8" class="py-4 text-center text-slate-400">正在讀取最新數據...</td></tr>
             </tbody>
           </table>
         </div>
@@ -1065,28 +1066,114 @@
     }
 
     // -------------------------------------------------------------
-    // 動作分類與組數解析
+    // 動作分類、容量權重與組數解析
     // -------------------------------------------------------------
     function getCategory(exName) {
-      if (/深蹲|腿|分腿|RDL|臀推|箭步|硬舉/.test(exName)) return '下肢';
-      if (/推|肩|胸|三頭/.test(exName)) return '推力';
-      if (/划船|拉|引體|二頭|飛鳥|Face/.test(exName)) return '拉力';
-      if (/捲腹|棒式|核心/.test(exName)) return '核心';
+      if (/深蹲|腿|分腿|RDL|臀推|箭步|跨步|四頭|硬舉|蹲/.test(exName)) return '下肢';
+      if (/划船|拉|引體|二頭|彎舉|飛鳥|Face|直臂下壓|外旋/.test(exName)) return '拉力';
+      if (/推|肩|胸|三頭|平舉|過頭伸展/.test(exName)) return '推力';
+      if (/捲腹|健腹|腹|棒式|核心|農夫走路/.test(exName)) return '核心';
       return '其他';
+    }
+
+    function isAssistedPullup(exName) {
+      return Boolean(exName) && exName.includes('引體') && !exName.includes('負重');
+    }
+
+    function getVolumeMultiplier(exName) {
+      if (!exName) return 1;
+      // 雙手合抱單顆啞鈴的動作維持 ×1
+      if (/高腳杯/.test(exName)) return 1;
+      // 其餘啞鈴動作（記單手重，雙手或左右輪流皆做兩邊）、單腿蹲類、農夫走路皆計雙邊 ×2
+      if (/啞鈴|保加利亞|分腿蹲|箭步蹲|跨步蹲|農夫走路/.test(exName)) return 2;
+      return 1;
     }
 
     function parseSet(setText) {
       if (!setText) return null;
-      const clean = setText.toLowerCase().replace(/kg/g, '').replace(/ /g, '');
-      const match = clean.match(/([0-9.]+)(?:\*|x)([0-9.]+)/);
-      if (match) {
+      const raw = setText.trim();
+      if (!raw) return null;
+      const normalized = raw.toLowerCase().replace(/×/g, '*');
+      const clean = normalized.replace(/kg/g, '').replace(/\s+/g, '');
+
+      // 1. 標準「重量 * 次數」(排除秒數或公尺單位避免誤乘)
+      const wrMatch = clean.match(/^([0-9.]+)(?:\*|x)([0-9.]+)(?!(?:s|sec|秒|m|公尺))/);
+      if (wrMatch) {
         return {
-          weight: parseFloat(match[1]),
-          reps: parseFloat(match[2]),
-          volume: parseFloat(match[1]) * parseFloat(match[2])
+          kind: 'weighted_reps',
+          weight: parseFloat(wrMatch[1]),
+          reps: parseFloat(wrMatch[2]),
+          duration: null,
+          volume: 0
         };
       }
+
+      // 2. 純重量無次數 (例如農夫走路: "20kg", "24kg") — 容量維持 0 kg，保留重量與組數
+      const weightOnlyMatch = normalized.match(/^([0-9.]+)\s*kg\b/);
+      if (weightOnlyMatch) {
+        return {
+          kind: 'weight_only',
+          weight: parseFloat(weightOnlyMatch[1]),
+          reps: null,
+          duration: null,
+          volume: 0
+        };
+      }
+
+      // 3. 純秒數/時間 (例如側棒式: "20s", "30秒") — 容量維持 0 kg，計入組數與明細
+      const durationMatch = normalized.match(/^([0-9.]+)\s*(?:s|sec|secs|秒)\b/);
+      if (durationMatch) {
+        return {
+          kind: 'duration',
+          weight: 0,
+          reps: null,
+          duration: parseFloat(durationMatch[1]),
+          volume: 0
+        };
+      }
+
+      // 4. 純次數無重量 (例如健腹輪: "10", 跨步蹲退後: "6下") — 容量維持 0 kg，計入組數與明細
+      const repsOnlyMatch = normalized.match(/^([0-9.]+)\s*(?:下|次|reps?)?$/);
+      if (repsOnlyMatch) {
+        return {
+          kind: 'reps_only',
+          weight: 0,
+          reps: parseFloat(repsOnlyMatch[1]),
+          duration: null,
+          volume: 0
+        };
+      }
+
       return null;
+    }
+
+    function computeRecordVolume(record) {
+      const assisted = isAssistedPullup(record.exercise);
+      const multiplier = assisted ? 1 : getVolumeMultiplier(record.exercise);
+      const bw = assisted ? getEstimatedBodyWeight(record.date) : null;
+
+      let totalVolume = 0;
+      record.sets.forEach(s => {
+        if (s.kind === 'weighted_reps') {
+          if (assisted) {
+            const netWeight = Math.max(0, bw - s.weight);
+            s.effectiveWeight = Math.round(netWeight * 10) / 10;
+            s.volume = netWeight * s.reps;
+          } else {
+            s.effectiveWeight = s.weight * multiplier;
+            s.volume = s.weight * s.reps * multiplier;
+          }
+        } else {
+          s.effectiveWeight = 0;
+          s.volume = 0;
+        }
+        totalVolume += s.volume;
+      });
+
+      record.isAssistedPullup = assisted;
+      record.multiplier = multiplier;
+      record.estimatedBodyWeight = bw;
+      record.volume = totalVolume;
     }
 
     // ==========================================
@@ -1190,6 +1277,18 @@
         bodyWeightHistory = currentUser === 'jj' ? [...PROFILES.jj.fallbackBodyLog] : [];
       }
       updateBodyCompositionUI();
+
+      // 若訓練紀錄已載入，同步以最新體重重算輔助引體向上淨拉力容量
+      if (parsedHistory && parsedHistory.length > 0) {
+        parsedHistory.forEach(computeRecordVolume);
+        renderVolumeChart();
+        const latestWorkoutDate = parsedHistory[parsedHistory.length - 1].date;
+        renderRecentTable(latestWorkoutDate);
+        const selectedEx = document.getElementById('exerciseSelect')?.value;
+        if (selectedEx && isAssistedPullup(selectedEx)) {
+          renderProgressionChart(selectedEx);
+        }
+      }
     }
 
     function isValidNum(v) {
@@ -1668,16 +1767,21 @@
         });
 
         if (sets.length > 0) {
-          const maxWeight = Math.max(...sets.map(s => s.weight));
-          const totalVolume = sets.reduce((acc, cur) => acc + cur.volume, 0);
-          records.push({
+          const maxWeight = Math.max(...sets.map(s => s.weight || 0));
+          const maxReps = Math.max(...sets.map(s => s.reps || 0));
+          const maxDuration = Math.max(...sets.map(s => s.duration || 0));
+          const rec = {
             date: date,
             exercise: ex,
             sets: sets,
             maxWeight: maxWeight,
-            volume: totalVolume,
+            maxReps: maxReps,
+            maxDuration: maxDuration,
+            volume: 0,
             category: getCategory(ex)
-          });
+          };
+          computeRecordVolume(rec);
+          records.push(rec);
         }
       }
 
@@ -1747,10 +1851,10 @@
 
     function updateStrengthKPICards() {
       const getBest = (nameRegex) => {
-        let best = { weight: 0, reps: 0, date: '', name: '' };
+        let best = { weight: 0, reps: null, date: '', name: '' };
         parsedHistory.filter(r => nameRegex.test(r.exercise)).forEach(r => {
           r.sets.forEach(s => {
-            if (s.weight > best.weight || (s.weight === best.weight && s.reps > best.reps)) {
+            if (s.weight > 0 && (s.weight > best.weight || (s.weight === best.weight && (s.reps || 0) > (best.reps || 0)))) {
               best = { weight: s.weight, reps: s.reps, date: r.date, name: r.exercise };
             }
           });
@@ -1773,7 +1877,9 @@
         if (titleEl) titleEl.innerText = data.name ? `${data.name} 巔峰` : defaultTitle;
         valEl.innerText = data.weight || '-';
         valEl.className = `text-3xl font-black ${colorClass}`;
-        subEl.innerText = data.weight ? `${data.reps} reps (${data.date.slice(5)})` : '-';
+        subEl.innerText = data.weight
+          ? (data.reps !== null ? `${data.reps} reps (${data.date.slice(5)})` : `(${data.date.slice(5)})`)
+          : '-';
       };
 
       updateCard('Squat', squat, '深蹲 / 下肢 巔峰');
@@ -1847,7 +1953,7 @@
         return;
       }
 
-      const isPullup = exerciseName.includes('引體向上');
+      const isPullup = isAssistedPullup(exerciseName);
       let chartData, chartOptions;
       const activeColor = PROFILES[currentUser].primaryColor;
 
@@ -1858,8 +1964,9 @@
 
         filtered.forEach(r => {
           const bw = getEstimatedBodyWeight(r.date);
-          const minAssist = Math.min(...r.sets.map(s => s.weight));
-          const netLift = Math.round((bw - minAssist) * 10) / 10;
+          const weightedSets = r.sets.filter(s => s.kind === 'weighted_reps' || s.kind === 'weight_only');
+          const minAssist = weightedSets.length > 0 ? Math.min(...weightedSets.map(s => s.weight)) : 0;
+          const netLift = Math.max(0, Math.round((bw - minAssist) * 10) / 10);
           bodyWeights.push(bw);
           minAssistWeights.push(minAssist);
           netLiftWeights.push(netLift);
@@ -1910,6 +2017,7 @@
                     `當期體重: ${bodyWeights[idx]} kg`,
                     `最低輔助配重: ${minAssistWeights[idx]} kg`,
                     `實際背部負重: ${netLiftWeights[idx]} kg`,
+                    `單項淨拉力容量: ${Math.round(rec.volume).toLocaleString()} kg`,
                     '組數紀錄: ' + rec.sets.map(s => s.raw).join(' | ')
                   ];
                 }
@@ -1935,12 +2043,29 @@
           }
         };
       } else {
-        const dataWeights = filtered.map(r => r.maxWeight);
+        const hasPositiveWeight = filtered.some(r => r.maxWeight > 0);
+        const hasDuration = !hasPositiveWeight && filtered.some(r => r.maxDuration > 0);
+
+        let seriesData, datasetLabel, yAxisTitle;
+        if (hasPositiveWeight) {
+          seriesData = filtered.map(r => r.maxWeight);
+          datasetLabel = `${exerciseName} 最高重量 (kg)`;
+          yAxisTitle = 'kg';
+        } else if (hasDuration) {
+          seriesData = filtered.map(r => r.maxDuration);
+          datasetLabel = `${exerciseName} 單組最長秒數 (秒)`;
+          yAxisTitle = '秒 (s)';
+        } else {
+          seriesData = filtered.map(r => r.maxReps);
+          datasetLabel = `${exerciseName} 單組最高次數 (下)`;
+          yAxisTitle = '次數';
+        }
+
         chartData = {
           labels: labels,
           datasets: [{
-            label: `${exerciseName} 最高重量 (kg)`,
-            data: dataWeights,
+            label: datasetLabel,
+            data: seriesData,
             borderColor: activeColor,
             backgroundColor: currentUser === 'yu' ? 'rgba(225, 29, 72, 0.08)' : 'rgba(79, 70, 229, 0.08)',
             fill: true,
@@ -1960,13 +2085,18 @@
               callbacks: {
                 afterLabel: function(context) {
                   const rec = filtered[context.dataIndex];
-                  return '組數: ' + rec.sets.map(s => s.raw).join(' | ');
+                  const lines = ['組數: ' + rec.sets.map(s => s.raw).join(' | ')];
+                  if (rec.volume > 0) {
+                    const multNote = rec.multiplier === 2 ? ' (雙邊×2)' : '';
+                    lines.push(`單項容量: ${Math.round(rec.volume).toLocaleString()} kg${multNote}`);
+                  }
+                  return lines;
                 }
               }
             }
           },
           scales: {
-            y: { grid: { color: '#f1f5f9' }, title: { display: true, text: 'kg' } },
+            y: { grid: { color: '#f1f5f9' }, title: { display: true, text: yAxisTitle } },
             x: { grid: { display: false } }
           }
         };
@@ -1982,11 +2112,17 @@
     function renderVolumeChart() {
       const dailyMap = {};
       parsedHistory.forEach(r => {
-        dailyMap[r.date] = (dailyMap[r.date] || 0) + r.volume;
+        if (!dailyMap[r.date]) {
+          dailyMap[r.date] = { volume: 0, totalSets: 0, records: [] };
+        }
+        dailyMap[r.date].volume += r.volume;
+        dailyMap[r.date].totalSets += r.sets.length;
+        dailyMap[r.date].records.push(r);
       });
 
       const dates = Object.keys(dailyMap).sort().slice(-8);
-      const volumes = dates.map(d => Math.round(dailyMap[d]));
+      const volumes = dates.map(d => Math.round(dailyMap[d].volume));
+      const xLabels = dates.map(d => [d.slice(5), `${dailyMap[d].totalSets} 組`]);
 
       const ctx = document.getElementById('volumeChart').getContext('2d');
       if (volumeChartInstance) volumeChartInstance.destroy();
@@ -1996,7 +2132,7 @@
       volumeChartInstance = new Chart(ctx, {
         type: 'bar',
         data: {
-          labels: dates.map(d => d.slice(5)),
+          labels: xLabels,
           datasets: [{
             label: '單日總容量 (kg)',
             data: volumes,
@@ -2007,7 +2143,38 @@
         options: {
           responsive: true,
           maintainAspectRatio: false,
-          plugins: { legend: { display: false } },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                title: function(contexts) {
+                  const idx = contexts[0]?.dataIndex;
+                  if (idx === undefined) return '';
+                  const d = dates[idx];
+                  const day = dailyMap[d];
+                  return `${d}（共 ${day.records.length} 項動作・${day.totalSets} 組）`;
+                },
+                label: function(context) {
+                  return `單日總容量: ${context.parsed.y.toLocaleString()} kg`;
+                },
+                afterBody: function(contexts) {
+                  const idx = contexts[0]?.dataIndex;
+                  if (idx === undefined) return [];
+                  const day = dailyMap[dates[idx]];
+                  return day.records.map(rec => {
+                    if (rec.volume > 0) {
+                      const tag = rec.isAssistedPullup ? ' [淨拉力]' : (rec.multiplier === 2 ? ' [×2]' : '');
+                      return `• ${rec.exercise}${tag}: ${Math.round(rec.volume).toLocaleString()} kg (${rec.sets.length}組)`;
+                    }
+                    const nonVolType = rec.sets.some(s => s.kind === 'weight_only')
+                      ? '持重行走'
+                      : (rec.sets.some(s => s.kind === 'duration') ? '秒數支撐' : '純次數');
+                    return `• ${rec.exercise}: 計入 ${rec.sets.length} 組 (${nonVolType})`;
+                  });
+                }
+              }
+            }
+          },
           scales: {
             y: { beginAtZero: true, grid: { color: '#f1f5f9' } },
             x: { grid: { display: false } }
@@ -2017,12 +2184,24 @@
     }
 
     function renderCategoryChart() {
-      const counts = { '下肢': 0, '推力': 0, '拉力': 0, '核心': 0 };
+      const counts = { '下肢': 0, '推力': 0, '拉力': 0, '核心': 0, '其他': 0 };
       parsedHistory.forEach(r => {
         if (counts[r.category] !== undefined) {
           counts[r.category] += r.sets.length;
+        } else {
+          counts['其他'] += r.sets.length;
         }
       });
+
+      const labels = ['推力 (胸/肩/三頭)', '下肢 (深蹲/RDL/分腿)', '拉力 (背/二頭/後三角)', '核心剛性'];
+      const data = [counts['推力'], counts['下肢'], counts['拉力'], counts['核心']];
+      const colors = ['#f43f5e', '#3b82f6', '#14b8a6', '#f59e0b'];
+
+      if (counts['其他'] > 0) {
+        labels.push('其他');
+        data.push(counts['其他']);
+        colors.push('#94a3b8');
+      }
 
       const ctx = document.getElementById('categoryChart').getContext('2d');
       if (categoryChartInstance) categoryChartInstance.destroy();
@@ -2030,10 +2209,10 @@
       categoryChartInstance = new Chart(ctx, {
         type: 'doughnut',
         data: {
-          labels: ['推力 (胸/肩/三頭)', '下肢 (深蹲/RDL/分腿)', '拉力 (背/二頭/後三角)', '核心剛性'],
+          labels: labels,
           datasets: [{
-            data: [counts['推力'], counts['下肢'], counts['拉力'], counts['核心']],
-            backgroundColor: ['#f43f5e', '#3b82f6', '#14b8a6', '#f59e0b'],
+            data: data,
+            backgroundColor: colors,
             borderWidth: 2
           }]
         },
@@ -2050,27 +2229,48 @@
       tbody.innerHTML = '';
 
       if (!targetDate || parsedHistory.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="7" class="py-6 text-center text-slate-400">目前尚無此使用者的訓練紀錄，點選上方試算表連結即可開始記錄！</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="8" class="py-6 text-center text-slate-400">目前尚無此使用者的訓練紀錄，點選上方試算表連結即可開始記錄！</td></tr>`;
         return;
       }
 
       const dayLogs = parsedHistory.filter(r => r.date === targetDate);
+      const totalSets = dayLogs.reduce((sum, r) => sum + r.sets.length, 0);
+      const totalVol = Math.round(dayLogs.reduce((sum, r) => sum + r.volume, 0));
+      const tableSubEl = document.getElementById('tableSub');
+      if (tableSubEl) {
+        tableSubEl.innerText = `訓練日期：${targetDate} ｜ 共 ${dayLogs.length} 項動作・${totalSets} 組 ｜ 單日總容量 ${totalVol.toLocaleString()} kg`;
+      }
+
       dayLogs.forEach(r => {
         const tr = document.createElement('tr');
         tr.className = 'hover:bg-slate-50/50';
 
         const badgeColor = r.category === '下肢' ? 'bg-blue-100 text-blue-700' :
                            r.category === '推力' ? 'bg-rose-100 text-rose-700' :
-                           r.category === '拉力' ? 'bg-teal-100 text-teal-700' : 'bg-amber-100 text-amber-700';
+                           r.category === '拉力' ? 'bg-teal-100 text-teal-700' :
+                           r.category === '核心' ? 'bg-amber-100 text-amber-700' : 'bg-slate-100 text-slate-700';
 
         const setTds = [0, 1, 2, 3, 4].map(idx => {
           return r.sets[idx] ? `<td class="py-3 px-4 font-medium">${r.sets[idx].raw}</td>` : `<td class="py-3 px-4 text-slate-300">-</td>`;
         }).join('');
 
+        let volCellHtml;
+        if (r.volume > 0) {
+          const ruleTag = r.isAssistedPullup
+            ? `<span class="ml-1.5 px-1.5 py-0.5 rounded text-[10px] bg-indigo-50 text-indigo-600 font-medium">淨拉力</span>`
+            : (r.multiplier === 2
+              ? `<span class="ml-1.5 px-1.5 py-0.5 rounded text-[10px] bg-slate-100 text-slate-600 font-medium">×2</span>`
+              : '');
+          volCellHtml = `<span class="font-bold text-slate-700">${Math.round(r.volume).toLocaleString()} kg</span>${ruleTag}`;
+        } else {
+          volCellHtml = `<span class="text-xs text-slate-400 font-medium">計入 ${r.sets.length} 組</span>`;
+        }
+
         tr.innerHTML = `
           <td class="py-3 px-4 font-semibold text-slate-800">${r.exercise}</td>
           <td class="py-3 px-4"><span class="px-2 py-0.5 rounded text-xs ${badgeColor} font-medium">${r.category}</span></td>
           ${setTds}
+          <td class="py-3 px-4 text-right whitespace-nowrap">${volCellHtml}</td>
         `;
         tbody.appendChild(tr);
       });
